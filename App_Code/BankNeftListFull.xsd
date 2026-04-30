@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="BankNeftListFull" targetNamespace="http://tempuri.org/BankNeftListFull.xsd" xmlns:mstns="http://tempuri.org/BankNeftListFull.xsd" xmlns="http://tempuri.org/BankNeftListFull.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="BankNeftListFull" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="BankNeftListFull" msprop:Generator_UserDSName="BankNeftListFull">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="FullDetail" msprop:Generator_TableClassName="FullDetailDataTable" msprop:Generator_TableVarName="tableFullDetail" msprop:Generator_TablePropName="FullDetail" msprop:Generator_RowDeletingName="FullDetailRowDeleting" msprop:Generator_RowChangingName="FullDetailRowChanging" msprop:Generator_RowEvHandlerName="FullDetailRowChangeEventHandler" msprop:Generator_RowDeletedName="FullDetailRowDeleted" msprop:Generator_UserTableName="FullDetail" msprop:Generator_RowChangedName="FullDetailRowChanged" msprop:Generator_RowEvArgName="FullDetailRowChangeEvent" msprop:Generator_RowClassName="FullDetailRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NameInBank" msprop:Generator_ColumnVarNameInTable="columnNameInBank" msprop:Generator_ColumnPropNameInRow="NameInBank" msprop:Generator_ColumnPropNameInTable="NameInBankColumn" msprop:Generator_UserColumnName="NameInBank" type="xs:string" minOccurs="0" />
+              <xs:element name="UserMobileNo" msprop:Generator_ColumnVarNameInTable="columnUserMobileNo" msprop:Generator_ColumnPropNameInRow="UserMobileNo" msprop:Generator_ColumnPropNameInTable="UserMobileNoColumn" msprop:Generator_UserColumnName="UserMobileNo" type="xs:string" minOccurs="0" />
+              <xs:element name="BankName" msprop:Generator_ColumnVarNameInTable="columnBankName" msprop:Generator_ColumnPropNameInRow="BankName" msprop:Generator_ColumnPropNameInTable="BankNameColumn" msprop:Generator_UserColumnName="BankName" type="xs:string" minOccurs="0" />
+              <xs:element name="AccountNo" msprop:Generator_ColumnVarNameInTable="columnAccountNo" msprop:Generator_ColumnPropNameInRow="AccountNo" msprop:Generator_ColumnPropNameInTable="AccountNoColumn" msprop:Generator_UserColumnName="AccountNo" type="xs:string" minOccurs="0" />
+              <xs:element name="IfscCode" msprop:Generator_ColumnVarNameInTable="columnIfscCode" msprop:Generator_ColumnPropNameInRow="IfscCode" msprop:Generator_ColumnPropNameInTable="IfscCodeColumn" msprop:Generator_UserColumnName="IfscCode" type="xs:string" minOccurs="0" />
+              <xs:element name="Income" msprop:Generator_ColumnVarNameInTable="columnIncome" msprop:Generator_ColumnPropNameInRow="Income" msprop:Generator_ColumnPropNameInTable="IncomeColumn" msprop:Generator_UserColumnName="Income" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

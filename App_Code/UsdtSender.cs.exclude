@@ -1,0 +1,44 @@
+﻿using System.Threading.Tasks;
+using Nethereum.Web3;
+using Nethereum.Signer;
+using Nethereum.Util;
+using Nethereum.Contracts;
+using Nethereum.Hex.HexTypes;
+using Nethereum.ABI.FunctionEncoding.Attributes;
+using System.Numerics;
+using System.ComponentModel;
+
+public class UsdtSender
+{
+    public async Task SendUsdtTokens(string privateKey, string usdtContractAddress, string[] recipients, BigInteger[] amounts)
+    {
+        var web3 = new Web3("https://bsc-dataseed1.defibit.io/");
+        var account = new Account(privateKey);
+        var transferHandler = web3.Eth.GetContractTransactionHandler<TransferFunction>();
+
+        var usdtAbi = "[{\"constant\":false,\"inputs\":[{\"name\":\"_to\",\"type\":\"address\"},{\"name\":\"_value\",\"type\":\"uint256\"}],\"name\":\"transfer\",\"outputs\":[{\"name\":\"\",\"type\":\"bool\"}],\"payable\":false,\"stateMutability\":\"nonpayable\",\"type\":\"function\"}]";
+
+        for (int i = 0; i < recipients.Length; i++)
+        {
+            var transferInput = new TransferFunction
+            {
+                To = recipients[i],
+                Value = amounts[i]
+            };
+
+            var gas = await transferHandler.EstimateGasAsync(usdtContractAddress, transferInput);
+            var receipt = await transferHandler.SendRequestAndWaitForReceiptAsync(usdtContractAddress, transferInput, account.Address, gas);
+
+            // Process receipt as needed
+        }
+    }
+}
+
+public class TransferFunction : FunctionMessage
+{
+    [Parameter("address", "_to", 1)]
+    public string To { get; set; }
+
+    [Parameter("uint256", "_value", 2)]
+    public BigInteger Value { get; set; }
+}
